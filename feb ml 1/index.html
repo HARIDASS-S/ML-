@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            text-align: center;
+            color: white;
+        }
+        form {
+            background: white;
+            color: black;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, select, button {
+            width: 90%;
+            padding: 8px;
+            margin: 6px;
+        }
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🏠 House Price Prediction</h1>
+
+<form action="/predict" method="post">
+    <input type="text" name="area" placeholder="Area (sqft)" required>
+    <input type="text" name="bedrooms" placeholder="Bedrooms" required>
+    <input type="text" name="bathrooms" placeholder="Bathrooms" required>
+    <input type="text" name="stories" placeholder="Stories" required>
+    <input type="text" name="parking" placeholder="Parking" required>
+
+    <select name="mainroad"><option value="1">Mainroad Yes</option><option value="0">Mainroad No</option></select>
+    <select name="guestroom"><option value="1">Guestroom Yes</option><option value="0">Guestroom No</option></select>
+    <select name="basement"><option value="1">Basement Yes</option><option value="0">Basement No</option></select>
+    <select name="hotwaterheating"><option value="1">Hot Water Yes</option><option value="0">Hot Water No</option></select>
+    <select name="airconditioning"><option value="1">AC Yes</option><option value="0">AC No</option></select>
+    <select name="prefarea"><option value="1">Preferred Area</option><option value="0">Not Preferred</option></select>
+
+    <select name="furnishingstatus">
+        <option value="9">Furnished</option>
+        <option value="8">Semi-Furnished</option>
+        <option value="7">Unfurnished</option>
+    </select>
+
+    <button type="submit">Predict Price</button>
+</form>
+
+<h2>{{ prediction_text }}</h2>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        form {
+            background: white;
+            color: black;
+            width: 360px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        input, select, button {
+            width: 95%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🏠 House Price Prediction</h1>
+
+<form action="/predict" method="post">
+
+    <input type="number" name="area" placeholder="Area (sq ft)" required>
+    <input type="number" name="bedrooms" placeholder="Bedrooms" required>
+    <input type="number" name="bathrooms" placeholder="Bathrooms" required>
+    <input type="number" name="stories" placeholder="Stories" required>
+    <input type="number" name="parking" placeholder="Parking" required>
+
+    <select name="mainroad">
+        <option value="1">Main Road : Yes</option>
+        <option value="0">Main Road : No</option>
+    </select>
+
+    <select name="guestroom">
+        <option value="1">Guest Room : Yes</option>
+        <option value="0">Guest Room : No</option>
+    </select>
+
+    <select name="basement">
+        <option value="1">Basement : Yes</option>
+        <option value="0">Basement : No</option>
+    </select>
+
+    <select name="hotwaterheating">
+        <option value="1">Hot Water Heating : Yes</option>
+        <option value="0">Hot Water Heating : No</option>
+    </select>
+
+    <select name="airconditioning">
+        <option value="1">Air Conditioning : Yes</option>
+        <option value="0">Air Conditioning : No</option>
+    </select>
+
+    <select name="prefarea">
+        <option value="1">Preferred Area : Yes</option>
+        <option value="0">Preferred Area : No</option>
+    </select>
+
+    <select name="furnishingstatus">
+        <option value="9">Furnished</option>
+        <option value="8">Semi-Furnished</option>
+        <option value="7">Unfurnished</option>
+    </select>
+
+    <button type="submit">Predict Price</button>
+</form>
+
+<h2>{{ prediction_text }}</h2>
+
+</body>
+</html>
