@@ -1,0 +1,5 @@
+- [x] Modify train.py to add model training logic (imports, preprocessing, splitting, training, evaluation, saving)
+- [x] Run python train.py to train the model and verify output
+- [ ] Test loading saved model and scaler, and make a prediction
+- [ ] Run train.py multiple times to check for runtime errors
+- [ ] Test script behavior with potential data issues (e.g., missing values)
